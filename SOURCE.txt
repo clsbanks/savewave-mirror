@@ -1,0 +1,18 @@
+Save Garage source code, licence and credit
+===========================================
+
+Source code: https://github.com/NotHGM/save-garage
+Licence: GNU General Public License version 3 (GPL-3.0). See LICENSE and
+https://github.com/NotHGM/save-garage/blob/main/LICENSE
+Additional terms: see NOTICE and
+https://github.com/NotHGM/save-garage/blob/main/NOTICE
+
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
+The release files in this mirror are unmodified copies of the official
+Save Garage release files. This mirror is an independent copy for the
+SaveWave store (https://savewavegames.com). It does not modify the files,
+is not the official Save Garage, and is not made, checked or supported
+by NotHGM. The SaveWave store links these copies only when the upstream
+GitHub release is not available. File names and SHA-256 fingerprints are
+unchanged.
