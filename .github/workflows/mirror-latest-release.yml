@@ -1,0 +1,35 @@
+name: Mirror latest release files
+
+# Check the upstream Save Garage release every hour. If a newer version exists
+# and this repository has no mirror-v<version> release for it yet, copy its five
+# files here. Can also be run by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-latest-release
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get this repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Copy new release files to the mirror
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MIRROR_REPO: ${{ github.repository }}
+          UPSTREAM_REPO: NotHGM/save-garage
+        run: node scripts/mirror-release.mjs
