@@ -1,7 +1,7 @@
 name: Mirror latest release files
 
-# Check the upstream Save Garage release every hour. If a newer version exists
-# and this repository has no mirror-v<version> release for it yet, copy its five
+# Check the SaveWave Editor release every hour. If a newer version exists
+# and this repository has no mirror-v<version> release for it yet, copy its three
 # files here. Can also be run by hand from the Actions tab.
 on:
   schedule:
@@ -31,5 +31,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MIRROR_REPO: ${{ github.repository }}
-          UPSTREAM_REPO: NotHGM/save-garage
+          UPSTREAM_REPO: clsbanks/savewave-editor
         run: node scripts/mirror-release.mjs

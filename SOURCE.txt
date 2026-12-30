@@ -1,7 +1,7 @@
-Save Garage source code, licence and credit
-===========================================
+SaveWave Editor source code, licence and credit
+===============================================
 
-Source code: https://github.com/NotHGM/save-garage
+Source code: https://github.com/clsbanks/savewave-editor
 Licence: GNU General Public License version 3 (GPL-3.0). See LICENSE and
 https://github.com/NotHGM/save-garage/blob/main/LICENSE
 Additional terms: see NOTICE and
@@ -9,10 +9,24 @@ https://github.com/NotHGM/save-garage/blob/main/NOTICE
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
-The release files in this mirror are unmodified copies of the official
-Save Garage release files. This mirror is an independent copy for the
-SaveWave store (https://savewavegames.com). It does not modify the files,
-is not the official Save Garage, and is not made, checked or supported
-by NotHGM. The SaveWave store links these copies only when the upstream
-GitHub release is not available. File names and SHA-256 fingerprints are
-unchanged.
+SaveWave Editor is a modified version of Save Garage. It is not the official
+Save Garage, and NotHGM does not make, check or support SaveWave Editor.
+
+Upstream source code and free downloads:
+https://github.com/NotHGM/save-garage
+
+Current status: Stage 6. The upstream Save Garage v1.70.0 source code is in
+this repository (commit 322b478444895c471fb9e559d1b7aa5b8788d4ab), rebranded
+as SaveWave Editor (name, logo, legal notices and links). Stage 4 added the fork release signing key, pinned in
+engine/updater.py (fingerprint SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423).
+Stage 5 published the first fork release on 27 December 2026:
+https://github.com/clsbanks/savewave-editor/releases/tag/v1.69.1
+It has Windows 10/11, macOS and Linux (x86-64) packages, the matching source
+archive, SHA256SUMS.txt and SHA256SUMS.txt.sig. The source for that release
+is the repository at tag v1.69.1.
+
+Stage 6 updated the fork to Save Garage v1.70.0 on 30 December 2026 and
+published release v1.70.0:
+https://github.com/clsbanks/savewave-editor/releases/tag/v1.70.0
+The release has the matching Windows 10/11, macOS and Linux (x86-64) packages,
+the source archive at tag v1.70.0, SHA256SUMS.txt and SHA256SUMS.txt.sig.

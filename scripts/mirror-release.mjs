@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Copy the five Save Garage release files for the latest upstream release into
+// Copy the three SaveWave Editor release files for the latest fork release into
 // this repository as a release named mirror-v<version>. The SaveWave store uses
-// that release only when the upstream GitHub release is not available.
+// that release only when the GitHub release is not available.
 //
-// Each release also carries the GPL licence (LICENSE), the upstream NOTICE file
+// Each release also carries the GPL licence (LICENSE), the NOTICE file
 // and SOURCE.txt (source code link and credit). Its notes give the credit line
 // and links to the licence, notice and source code.
 
@@ -14,19 +14,17 @@ import path from 'node:path';
 
 const token = (process.env.GITHUB_TOKEN || '').trim();
 const mirrorRepo = (process.env.MIRROR_REPO || '').trim();
-const upstreamRepo = (process.env.UPSTREAM_REPO || 'NotHGM/save-garage').trim();
+const upstreamRepo = (process.env.UPSTREAM_REPO || 'clsbanks/savewave-editor').trim();
 const apiVersion = '2022-11-28';
 
-const SOURCE_URL = 'https://github.com/NotHGM/save-garage';
+const SOURCE_URL = 'https://github.com/clsbanks/savewave-editor';
 const CREDIT_LINE = 'Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)';
 const DOC_ASSETS = ['LICENSE', 'NOTICE', 'SOURCE.txt'];
 
-// The same five file kinds that the store offers.
+// The same three file kinds that the store offers.
 const FILE_PATTERNS = [
-  { label: 'Windows desktop app', match: /-windows-x64-setup\.exe$/i },
-  { label: 'Windows web-based', match: /-windows-x64\.zip$/i },
-  { label: 'macOS desktop app', match: /-macos\.dmg$/i },
-  { label: 'macOS web-based', match: /-macos\.zip$/i },
+  { label: 'Windows', match: /-windows-x64\.zip$/i },
+  { label: 'macOS', match: /-macos\.zip$/i },
   { label: 'Linux', match: /-linux-x64\.tar\.gz$/i },
 ];
 
@@ -41,13 +39,13 @@ function isRepoName(value) {
 
 function releaseBody(version) {
   return [
-    `Stored copy of the five Save Garage ${version} release files from ${upstreamRepo}. ` +
-      'The SaveWave store links these copies only when the upstream GitHub release is not available. ' +
+    `Stored copy of the three SaveWave Editor ${version} release files from ${upstreamRepo}. ` +
+      'The SaveWave store links these copies only when the GitHub release is not available. ' +
       'File names and SHA-256 fingerprints are unchanged.',
     '',
     CREDIT_LINE,
     '',
-    'Save Garage is free software under the GNU General Public License v3 (GPL-3.0), with the extra terms in its NOTICE file.',
+    'SaveWave Editor is free software under the GNU General Public License v3 (GPL-3.0), with the extra terms in its NOTICE file. It is a modified version of Save Garage.',
     `Source code: ${SOURCE_URL}`,
     `Licence: ${SOURCE_URL}/blob/main/LICENSE`,
     `Notice: ${SOURCE_URL}/blob/main/NOTICE`,
@@ -116,10 +114,10 @@ const docs = DOC_ASSETS.map((name) => {
   return { name, buffer };
 });
 if (!docs.find((doc) => doc.name === 'SOURCE.txt').buffer.toString('utf8').includes(SOURCE_URL)) {
-  fail('SOURCE.txt must contain the Save Garage source link.');
+  fail('SOURCE.txt must contain the SaveWave Editor source link.');
 }
 
-// 1. Find the latest upstream release and its five files.
+// 1. Find the latest fork release and its three files.
 const upstream = await api(`https://api.github.com/repos/${upstreamRepo}/releases/latest`).catch((err) =>
   fail(`Could not load the latest upstream release: ${err.message}`)
 );
@@ -157,7 +155,7 @@ const files = FILE_PATTERNS.map((kind) => {
   if (!Number.isFinite(asset.size) || asset.size <= 0) fail(`Bad size for ${asset.name}.`);
   return { name: String(asset.name), url, size: asset.size, sha256: digest.slice(7) };
 });
-console.log(`Upstream release ${tag} has all five files.`);
+console.log(`Fork release ${tag} has all three files.`);
 
 // 2. Look for an existing mirror release for this version.
 const releases = (await api(`https://api.github.com/repos/${mirrorRepo}/releases?per_page=100`)) || [];
@@ -214,7 +212,7 @@ if (existing && !existing.draft) {
   if (!hasAllFiles(checked) || !hasAllDocs(checked)) {
     fail(`Published release ${mirrorTag} is missing files. Check it by hand.`);
   }
-  console.log(`Mirror release ${mirrorTag} is ready in ${mirrorRepo} with all five files and the licence, notice and source files.`);
+  console.log(`Mirror release ${mirrorTag} is ready in ${mirrorRepo} with all three files and the licence, notice and source files.`);
   process.exit(0);
 }
 
@@ -224,7 +222,7 @@ if (!release) {
     method: 'POST',
     body: JSON.stringify({
       tag_name: mirrorTag,
-      name: `Save Garage ${version} file mirror`,
+      name: `SaveWave Editor ${version} file mirror`,
       body: releaseBody(version),
       draft: true,
       prerelease: false,
@@ -274,4 +272,4 @@ if (finished.draft) {
     body: JSON.stringify({ draft: false, body: releaseBody(version) }),
   });
 }
-console.log(`Mirror release ${mirrorTag} is ready in ${mirrorRepo} with all five files and the licence, notice and source files.`);
+console.log(`Mirror release ${mirrorTag} is ready in ${mirrorRepo} with all three files and the licence, notice and source files.`);
